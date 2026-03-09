@@ -1,0 +1,89 @@
+﻿@model IEnumerable<ProductManagement.Models.Employee>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Employee List</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New</a>
+</p>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>
+                Sr.No
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Emp_Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Emp_age)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Emp_Gender)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Emp_Mobile)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Emp_Salary)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Emp_status)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Department)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            int i = 0;
+        }
+        @foreach (var item in Model) {
+            i++;
+            <tr>
+                <td>
+                    @i
+                </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Emp_Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Emp_age)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Emp_Gender)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Emp_Mobile)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Emp_Salary)
+            </td>
+            <td>
+                @(item.Emp_status? "Active" : "InActive")
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Department.DepartmentName)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Emp_ID">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Emp_ID">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.Emp_ID">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+@section Scripts{
+    <script>
+        @if(TempData["Success"] !=null)
+        {
+            @:toster.success("@TempData["Success"]")
+        }
+    </script>
+}
